@@ -1,7 +1,7 @@
 class Solution {
     public static int reversed(int num){
         int result=0;
-        while(num != 0){
+        while(num > 0){
             int rem=num%10;
             result=result*10+rem;
             num=num/10;
@@ -14,8 +14,7 @@ class Solution {
             st.add(it);
         }
         for(int it : nums){
-            int dReversed=reversed(it);
-            if(!st.contains(dReversed)){
+            if(!st.contains(reversed(it))){
                 return it;
             }
         }
