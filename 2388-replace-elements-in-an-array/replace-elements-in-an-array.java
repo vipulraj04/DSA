@@ -6,23 +6,11 @@ class Solution {
         }
 
         for(int [] it : operations){
-            int oldVal=it[0];
-            int newVal=it[1];
+            int idx=mp.remove(it[0]);
+            mp.put(it[1],idx);
 
-            if(mp.containsKey(oldVal)){
-                int idx=mp.get(oldVal);
-
-                mp.remove(oldVal);
-                mp.put(newVal,idx);
-            }
+            nums[idx]=it[1];
         }
-        for(Map.Entry<Integer,Integer>entry : mp.entrySet()){
-            int key=entry.getKey();
-            int idx=entry.getValue();
-
-            nums[idx]=key;
-        }
-
         return nums;
     }
 }
