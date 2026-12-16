@@ -20,8 +20,20 @@ class Solution {
         HashSet<String>st=new HashSet<>(wordDict);
         int n=s.length();
 
-        Boolean [] dp=new Boolean[n];
+        // Boolean [] dp=new Boolean[n];
 
-        return helper(n-1,s,st,dp);
+        // return helper(n-1,s,st,dp);
+        boolean [] dp =new boolean[n+1];
+        dp[0]=true;
+        for(int i=1;i<=n;i++){
+            for(int j=0;j<=i;j++){
+                String temp=s.substring(j,i);
+                if(st.contains(temp) && dp[j]){
+                    dp[i]=true;
+                    //break;
+                }
+            }
+        }
+        return dp[n];
     }
 }
