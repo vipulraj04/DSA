@@ -16,10 +16,22 @@ class Solution {
     }
     public int lengthOfLIS(int[] nums) {
         int n=nums.length;
-        int [][] dp = new int[n][n+1];
-        for(int [] rows : dp){
-            Arrays.fill(rows,-1);
+        // int [][] dp = new int[n][n+1];
+        // for(int [] rows : dp){
+        //     Arrays.fill(rows,-1);
+        // }
+        // return helper(0,-1,nums,dp);
+        int[][] dp=new int[n+1][n+1];
+        for(int i=n-1;i>=0;i--){
+            for(int prevIdx=i-1;prevIdx>=-1;prevIdx--){
+                int nBuy=dp[i+1][prevIdx+1];
+                int buy=Integer.MIN_VALUE;
+                if(prevIdx==-1 || nums[prevIdx] < nums[i]){
+                    buy=1+dp[i+1][i+1];
+                }
+                dp[i][prevIdx+1]=Math.max(nBuy,buy);
+            }
         }
-        return helper(0,-1,nums,dp);
+        return dp[0][0];
     }
 }
