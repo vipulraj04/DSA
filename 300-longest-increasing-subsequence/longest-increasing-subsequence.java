@@ -32,6 +32,31 @@ class Solution {
                 dp[i][prevIdx+1]=Math.max(nBuy,buy);
             }
         }
-        return dp[0][0];
+        //return dp[0][0];
+        ArrayList<Integer>res=new ArrayList<>();
+        if(n==0){
+            return 0;
+        }
+        res.add(nums[0]);
+        for(int i=1;i<n;i++){
+            if(nums[i] > res.get(res.size()-1)){
+                res.add(nums[i]);
+            }
+            else{
+                int low=0;
+                int high=res.size()-1;
+                while(low<= high){
+                    int mid=low+(high-low)/2;
+                    if(res.get(mid) >= nums[i]){
+                        high=mid-1;
+                    }
+                    else{
+                        low=mid+1;
+                    }
+                }
+                res.set(low,nums[i]);
+            }
+        }
+        return res.size();
     }
 }
